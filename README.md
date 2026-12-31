@@ -1,7 +1,7 @@
 # FocusOS — Minimal Android Study Focus Launcher
 
-**Direct APK Download (1.1 MB, Android 8.0–15):**
-[Download FocusOS-1.0.0.apk](https://github.com/businesswithmohit001-cmd/FocusOS/raw/main/releases/FocusOS-1.0.0.apk)
+**Direct APK Download (1.1 MB, v1.1.0, Android 8.0–15):**
+[Download FocusOS-1.1.0.apk](https://github.com/businesswithmohit001-cmd/FocusOS/raw/main/releases/FocusOS-1.1.0.apk)
 
 A lightweight, **100% offline** Android home launcher built with Kotlin, Jetpack Compose, and Material 3 (`com.focus.studylauncher`).
 
@@ -11,8 +11,8 @@ A lightweight, **100% offline** Android home launcher built with Kotlin, Jetpack
 
 ## Features
 
-- **Zero-Distraction Home Screen:** Crisp digital clock, date, editable single-line Daily Study Goal, optional focus timer pill (`25m` / `50m` / `Flow` stopwatch), and **only 1–2 pinned study apps** (max 3) with monochrome icons.
-- **First-Run Setup:** Pick 1–2 primary study apps and set a 4-digit PIN (stored as salted SHA-256 hash in local `SharedPreferences`).
+- **Zero-Distraction Home Screen:** Crisp digital clock, date, editable single-line Daily Study Goal, optional focus timer pill (`25m` / `50m` / `Flow` stopwatch), and your **pinned study apps (no limit)** in a clean scrollable list with monochrome icons.
+- **First-Run Setup:** Pick as many study apps as you need and set a 4-digit PIN (stored as salted SHA-256 hash in local `SharedPreferences`).
 - **Hidden Access with Friction Lock:** Hold the clock for **3 seconds** or **triple-tap the subtle pill** at the bottom edge. Choose between:
   - **Mindful Delay Mode (Default):** 15-second calm countdown before revealing all apps.
   - **PIN Lock Mode:** Unlock with your 4-digit PIN.

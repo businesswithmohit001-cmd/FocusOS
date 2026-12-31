@@ -265,7 +265,7 @@ private fun MainSettingsContent(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     SettingsActionRow(
                         title = "Pinned Study Apps",
-                        subtitle = "$pinnedCount selected (1–2 recommended, max ${LauncherPreferences.MAX_PINNED_APPS})",
+                        subtitle = if (pinnedCount == 0) "None selected" else "$pinnedCount selected (no limit)",
                         onClick = onEditPinnedApps
                     )
                     HorizontalDivider(
@@ -576,7 +576,7 @@ private fun PinnedAppsEditor(
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = "${selected.size}/${LauncherPreferences.MAX_PINNED_APPS}",
+                text = "${selected.size} selected",
                 style = MaterialTheme.typography.labelLarge,
                 color = palette.textSecondary
             )
@@ -644,7 +644,6 @@ private fun PinnedAppsEditor(
         ) {
             items(filtered, key = { it.uniqueKey }) { app ->
                 val isSelected = selected.contains(app.packageName)
-                val canAdd = selected.size < LauncherPreferences.MAX_PINNED_APPS
 
                 GlassCard(
                     shape = RoundedCornerShape(20.dp),
@@ -652,7 +651,7 @@ private fun PinnedAppsEditor(
                     onClick = {
                         if (isSelected) {
                             selected.remove(app.packageName)
-                        } else if (canAdd) {
+                        } else {
                             selected.add(app.packageName)
                         }
                     }

@@ -22,7 +22,6 @@ class LauncherPreferences(context: Context) {
             .map { it.trim() }
             .filter { it.isNotEmpty() }
             .distinct()
-            .take(MAX_PINNED_APPS)
 
         val frictionName = prefs.getString(KEY_FRICTION_MODE, FrictionMode.MINDFUL_DELAY.name)
         val frictionMode = FrictionMode.entries.firstOrNull { it.name == frictionName }
@@ -56,7 +55,7 @@ class LauncherPreferences(context: Context) {
     }
 
     fun completeOnboarding(pinnedPackages: List<String>, rawPin: String, initialGoal: String) {
-        val cleanPinned = pinnedPackages.distinct().take(MAX_PINNED_APPS)
+        val cleanPinned = pinnedPackages.distinct()
         val salt = PinHasher.generateSalt()
         val hash = PinHasher.hashPin(rawPin, salt)
         val cleanGoal = initialGoal.trim().ifBlank { DEFAULT_STUDY_GOAL }
@@ -79,7 +78,7 @@ class LauncherPreferences(context: Context) {
     }
 
     fun updatePinnedPackages(packages: List<String>) {
-        val cleanPinned = packages.distinct().take(MAX_PINNED_APPS)
+        val cleanPinned = packages.distinct()
         prefs.edit()
             .putString(KEY_PINNED_PACKAGES, cleanPinned.joinToString(DELIMITER))
             .apply()
@@ -143,7 +142,6 @@ class LauncherPreferences(context: Context) {
     }
 
     companion object {
-        const val MAX_PINNED_APPS = 3
         const val MAX_GOAL_LENGTH = 64
         const val DEFAULT_MINDFUL_DELAY_SECONDS = 15
         const val DEFAULT_STUDY_GOAL = "Focus on one task at a time"

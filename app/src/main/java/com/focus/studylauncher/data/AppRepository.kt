@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 
 class AppRepository(private val context: Context) {
 
-    private val iconCache = LruCache<String, ImageBitmap>(24)
+    private val iconCache = LruCache<String, ImageBitmap>(64)
 
     suspend fun loadLaunchableApps(): List<AppInfo> = withContext(Dispatchers.IO) {
         val pm = context.packageManager

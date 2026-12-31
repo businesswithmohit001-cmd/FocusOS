@@ -136,7 +136,7 @@ fun OnboardingScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Pick 1–2 essentials (max ${LauncherPreferences.MAX_PINNED_APPS}). Everything else stays hidden to protect your focus.",
+                        text = "Pick the apps you want on your home screen. Everything else stays hidden to protect your focus.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textSecondary
                     )
@@ -235,17 +235,10 @@ fun OnboardingScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${selectedPackages.size} of ${LauncherPreferences.MAX_PINNED_APPS} selected",
+                            text = "${selectedPackages.size} selected",
                             style = MaterialTheme.typography.labelMedium,
                             color = palette.textSecondary
                         )
-                        if (selectedPackages.size >= LauncherPreferences.MAX_PINNED_APPS) {
-                            Text(
-                                text = "Maximum reached",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = palette.textTertiary
-                            )
-                        }
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -257,8 +250,6 @@ fun OnboardingScreen(
                     ) {
                         items(filteredApps, key = { it.uniqueKey }) { app ->
                             val isSelected = selectedPackages.contains(app.packageName)
-                            val canSelectMore =
-                                selectedPackages.size < LauncherPreferences.MAX_PINNED_APPS
 
                             GlassCard(
                                 shape = RoundedCornerShape(20.dp),
@@ -266,7 +257,7 @@ fun OnboardingScreen(
                                 onClick = {
                                     if (isSelected) {
                                         selectedPackages.remove(app.packageName)
-                                    } else if (canSelectMore) {
+                                    } else {
                                         selectedPackages.add(app.packageName)
                                     }
                                 }

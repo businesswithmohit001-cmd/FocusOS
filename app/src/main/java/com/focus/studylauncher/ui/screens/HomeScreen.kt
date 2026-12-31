@@ -24,6 +24,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +35,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -183,141 +186,148 @@ fun HomeScreen(
             .navigationBarsPadding()
             .padding(horizontal = 24.dp)
     ) {
-        Column(
+        val compactCards = pinnedApps.size > 3
+
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(bottom = 52.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            contentPadding = PaddingValues(
+                top = if (compactCards) 36.dp else 64.dp,
+                bottom = 24.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Spacer(modifier = Modifier.weight(0.55f))
-
-            // Top Section: Crisp digital clock (3-second long-press hidden trigger)
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .pointerInput(Unit) {
-                        awaitEachGesture {
-                            awaitFirstDown(requireUnconsumed = false)
-                            isHoldingClock = true
-                            val holdJob = scope.launch {
-                                holdProgress.snapTo(0f)
-                                holdProgress.animateTo(
-                                    targetValue = 1f,
-                                    animationSpec = tween(
-                                        durationMillis = CLOCK_HOLD_DURATION_MS.toInt(),
-                                        easing = LinearEasing
-                                    )
-                                )
-                                if (holdProgress.value >= 0.999f) {
-                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    isHoldingClock = false
-                                    holdProgress.snapTo(0f)
-                                    onTriggerHiddenAccess()
-                                }
-                            }
-                            waitForUpOrCancellation()
-                            holdJob.cancel()
-                            isHoldingClock = false
-                            scope.launch {
-                                holdProgress.animateTo(0f, animationSpec = tween(160))
-                            }
-                        }
-                    },
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = timeText,
-                    style = MaterialTheme.typography.displayLarge.copy(
-                        fontSize = 72.sp,
-                        fontFeatureSettings = "tnum"
-                    ),
-                    color = palette.textPrimary
-                )
-
-                // Hairline progress indicator only visible while holding the clock
-                Box(
-                    modifier = Modifier
-                        .padding(top = 4.dp)
-                        .width(64.dp)
-                        .height(2.dp)
-                        .clip(CircleShape)
-                        .background(
-                            if (isHoldingClock) palette.divider else Color.Transparent
-                        )
+            item(key = "home_header") {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    if (holdProgress.value > 0f) {
+                    // Top Section: Crisp digital clock (3-second long-press hidden trigger)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .pointerInput(Unit) {
+                                awaitEachGesture {
+                                    awaitFirstDown(requireUnconsumed = false)
+                                    isHoldingClock = true
+                                    val holdJob = scope.launch {
+                                        holdProgress.snapTo(0f)
+                                        holdProgress.animateTo(
+                                            targetValue = 1f,
+                                            animationSpec = tween(
+                                                durationMillis = CLOCK_HOLD_DURATION_MS.toInt(),
+                                                easing = LinearEasing
+                                            )
+                                        )
+                                        if (holdProgress.value >= 0.999f) {
+                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            isHoldingClock = false
+                                            holdProgress.snapTo(0f)
+                                            onTriggerHiddenAccess()
+                                        }
+                                    }
+                                    waitForUpOrCancellation()
+                                    holdJob.cancel()
+                                    isHoldingClock = false
+                                    scope.launch {
+                                        holdProgress.animateTo(0f, animationSpec = tween(160))
+                                    }
+                                }
+                            },
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = timeText,
+                            style = MaterialTheme.typography.displayLarge.copy(
+                                fontSize = if (compactCards) 62.sp else 72.sp,
+                                fontFeatureSettings = "tnum"
+                            ),
+                            color = palette.textPrimary
+                        )
+
+                        // Hairline progress indicator only visible while holding the clock
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth(holdProgress.value)
+                                .padding(top = 4.dp)
+                                .width(64.dp)
                                 .height(2.dp)
                                 .clip(CircleShape)
-                                .background(palette.accent.copy(alpha = 0.72f))
+                                .background(
+                                    if (isHoldingClock) palette.divider else Color.Transparent
+                                )
+                        ) {
+                            if (holdProgress.value > 0f) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(holdProgress.value)
+                                        .height(2.dp)
+                                        .clip(CircleShape)
+                                        .background(palette.accent.copy(alpha = 0.72f))
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        Text(
+                            text = dateText,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontWeight = FontWeight.Normal,
+                                letterSpacing = 0.2.sp
+                            ),
+                            color = palette.textSecondary
                         )
                     }
-                }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(14.dp))
 
-                Text(
-                    text = dateText,
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontWeight = FontWeight.Normal,
-                        letterSpacing = 0.2.sp
-                    ),
-                    color = palette.textSecondary
-                )
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            // Editable single-line Daily Study Goal
-            val displayGoal = settings.studyGoal.ifBlank { "Tap to set today's study goal" }
-            val goalColor = if (settings.studyGoal.isBlank()) {
-                palette.textTertiary
-            } else {
-                palette.textSecondary
-            }
-            Text(
-                text = displayGoal,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontWeight = FontWeight.Medium,
-                    letterSpacing = 0.1.sp
-                ),
-                color = goalColor,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(14.dp))
-                    .clickable {
-                        draftGoal = settings.studyGoal
-                        showGoalDialog = true
+                    // Editable single-line Daily Study Goal
+                    val displayGoal = settings.studyGoal.ifBlank { "Tap to set today's study goal" }
+                    val goalColor = if (settings.studyGoal.isBlank()) {
+                        palette.textTertiary
+                    } else {
+                        palette.textSecondary
                     }
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
-            )
+                    Text(
+                        text = displayGoal,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontWeight = FontWeight.Medium,
+                            letterSpacing = 0.1.sp
+                        ),
+                        color = goalColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable {
+                                draftGoal = settings.studyGoal
+                                showGoalDialog = true
+                            }
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                    )
 
-            // Minimal optional Study Timer Pill (25m / 50m / Stopwatch)
-            AnimatedVisibility(
-                visible = settings.showStudyTimer,
-                enter = fadeIn(tween(220)) + expandVertically(tween(220)),
-                exit = fadeOut(tween(180)) + shrinkVertically(tween(180))
-            ) {
-                StudyTimerPill(
-                    timerState = settings.timerState,
-                    onUpdateTimer = onUpdateTimer,
-                    modifier = Modifier.padding(top = 20.dp)
-                )
+                    // Minimal optional Study Timer Pill (25m / 50m / Stopwatch)
+                    AnimatedVisibility(
+                        visible = settings.showStudyTimer,
+                        enter = fadeIn(tween(220)) + expandVertically(tween(220)),
+                        exit = fadeOut(tween(180)) + shrinkVertically(tween(180))
+                    ) {
+                        StudyTimerPill(
+                            timerState = settings.timerState,
+                            onUpdateTimer = onUpdateTimer,
+                            modifier = Modifier.padding(top = 18.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(if (compactCards) 24.dp else 44.dp))
+                }
             }
 
-            Spacer(modifier = Modifier.weight(0.65f))
-
-            // Pinned Study Apps (strictly 1-2 default, max 3) — no app drawer, badges, or feed
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                if (pinnedApps.isEmpty()) {
+            if (pinnedApps.isEmpty()) {
+                item(key = "empty_pinned") {
                     GlassCard(
                         shape = RoundedCornerShape(24.dp),
                         onClick = onTriggerHiddenAccess,
@@ -342,18 +352,17 @@ fun HomeScreen(
                             )
                         }
                     }
-                } else {
-                    pinnedApps.forEach { app ->
-                        PinnedStudyAppCard(
-                            app = app,
-                            appRepository = appRepository,
-                            onClick = { onLaunchApp(app) }
-                        )
-                    }
+                }
+            } else {
+                items(pinnedApps, key = { it.uniqueKey }) { app ->
+                    PinnedStudyAppCard(
+                        app = app,
+                        appRepository = appRepository,
+                        compact = compactCards,
+                        onClick = { onLaunchApp(app) }
+                    )
                 }
             }
-
-            Spacer(modifier = Modifier.weight(0.35f))
         }
 
         // Bottom edge: subtle triple-tap pill + optional tiny monochrome emergency dialer
@@ -474,6 +483,7 @@ fun HomeScreen(
 private fun PinnedStudyAppCard(
     app: AppInfo,
     appRepository: AppRepository,
+    compact: Boolean = false,
     onClick: () -> Unit
 ) {
     val palette = LocalFocusPalette.current
@@ -486,15 +496,15 @@ private fun PinnedStudyAppCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 20.dp),
+                .padding(horizontal = 20.dp, vertical = if (compact) 14.dp else 20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             MonochromeAppIcon(
                 packageName = app.packageName,
                 fallbackLabel = app.label,
                 appRepository = appRepository,
-                size = 46.dp,
-                cornerRadius = 15.dp
+                size = if (compact) 40.dp else 46.dp,
+                cornerRadius = if (compact) 13.dp else 15.dp
             )
 
             Spacer(modifier = Modifier.width(16.dp))
