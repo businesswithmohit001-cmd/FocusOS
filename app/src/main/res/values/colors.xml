@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="focus_light_bg">#EEF3F8</color>
+    <color name="focus_amoled_bg">#000000</color>
+    <color name="focus_icon_bg_start">#1C293B</color>
+    <color name="focus_icon_bg_end">#324A68</color>
+</resources>

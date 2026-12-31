@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist outer focus ring (incomplete open arc for calm breathing aesthetic) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,30 A24,24 0 1,1 32.5,64.8"
+        android:strokeWidth="4.5"
+        android:strokeColor="#F4F7FB"
+        android:strokeLineCap="round" />
+    <!-- Centered precision focus dot -->
+    <path
+        android:fillColor="#E2ECF5"
+        android:pathData="M54,47 A7,7 0 1,0 54,61 A7,7 0 1,0 54,47 Z" />
+    <!-- Subtle inner horizon accent -->
+    <path
+        android:fillColor="#8FB0CE"
+        android:pathData="M29,51 A3,3 0 1,0 29,57 A3,3 0 1,0 29,51 Z" />
+</vector>
