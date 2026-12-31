@@ -1,5 +1,8 @@
 # FocusOS — Minimal Android Study Focus Launcher
 
+**Direct APK Download (1.1 MB, Android 8.0–15):**
+[Download FocusOS-1.0.0.apk](https://github.com/businesswithmohit001-cmd/FocusOS/raw/main/releases/FocusOS-1.0.0.apk)
+
 A lightweight, **100% offline** Android home launcher built with Kotlin, Jetpack Compose, and Material 3 (`com.focus.studylauncher`).
 
 - **Zero internet permission**, zero ads, zero analytics, zero background services.
